@@ -1,6 +1,6 @@
 # qsv pseudo
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Pseudonymise the value of a given column by replacing it with an

@@ -1,6 +1,6 @@
 # qsv excel
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Exports a specified Excel/ODS sheet to a CSV file.
@@ -33,6 +33,9 @@ qsv excel -s -2 input.xls
 # Export a table named "Table1" in an XLSX file. Note that --sheet is not required
 # as the table definition includes the sheet.
 qsv excel --table "Table1" input.xlsx
+
+# Export the first sheet, copying each merged region's value into all of its cells
+qsv excel --fill-merged input.xlsx
 
 # Export a range of cells in the first sheet:
 qsv excel --range C3:T25 input.xlsx
@@ -147,6 +150,13 @@ Excel options:
     --flexible                 Continue even if the number of columns is different from row to row.
     --trim                     Trim all fields so that leading & trailing whitespaces are removed.
                                Also removes embedded linebreaks.
+    --fill-merged              Copy the value of each merged region's top-left cell into the
+                               region's other cells, which are otherwise exported empty.
+                               Only the part of a region inside the exported sheet, range or
+                               table is filled, and a region whose top-left cell is outside
+                               it stays empty. Supported for xls, xlsx, xlsm and xlsb files.
+                               A header cell merged across columns repeats its name in each
+                               of them; pipe the output to "qsv safenames" for unique names.
     --date-format <format>     Optional date format to use when formatting dates.
                                See https://docs.rs/chrono/latest/chrono/format/strftime/index.html
                                for the full list of supported format specifiers.

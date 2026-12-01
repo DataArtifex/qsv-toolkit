@@ -1,6 +1,6 @@
 # qsv split
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Splits the given CSV data into chunks. It has three modes: by size (rowcount),

@@ -1,6 +1,6 @@
 # qsv stats
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Compute summary statistics & infers data types for each column in a CSV.
@@ -414,6 +414,15 @@ Common options:
                            stops at the first missing column, so an
                            out-of-order selection (e.g. `3,1`) makes a short
                            record skip columns that ARE present.
+    --quote <arg>          The quote character for READING CSV data. When
+                           this, --escape or --no-quoting is set to other
+                           than its default, an index is not used, so the
+                           file is not split into chunks computed in
+                           parallel: slower on a large file. [default: "]
+    --escape <arg>         The escape character for READING CSV data, for data
+                           that escapes quotes as \" instead of "". When not
+                           set, quotes are escaped by doubling them.
+    --no-quoting           Read quote characters as ordinary data.
     --memcheck             Use CONSERVATIVE heuristics for the in-memory load
                            check (file size vs. available + free_swap × platform
                            factor − headroom), instead of the default NORMAL
@@ -426,7 +435,8 @@ Common options:
                            check runs whenever stats takes the non-parallel
                            path with non-streaming columns. On OOM (in either
                            NORMAL or CONSERVATIVE mode), qsv auto-creates an
-                           index when no index exists (skipped for stdin) AND
+                           index when no index exists (skipped for stdin and
+                           for non-default quoting) AND
                            switches to approx quantile + approx cardinality
                            methods (DataSketches t-digest and HyperLogLog)
                            where compatible. The sketch fallback can also

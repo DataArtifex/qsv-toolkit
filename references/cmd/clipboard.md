@@ -1,6 +1,6 @@
 # qsv clipboard
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Provide input from the clipboard or save output to the clipboard.

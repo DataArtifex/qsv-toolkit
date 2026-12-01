@@ -1,6 +1,6 @@
 # qsv schema
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Generate JSON Schema or Polars Schema (with the `--polars` option) from CSV data.

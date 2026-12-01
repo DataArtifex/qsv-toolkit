@@ -1,6 +1,6 @@
 # QSV Command Reference
 
-Generated for QSV version qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.745;magika;prompt;to;viz;viz_static;polars-0.55.1:py-2.1.0:2d9938d;self_update-16-16;38.40 GiB-1.36 GiB-29.30 GiB-48.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 26.5.2 Tahoe-Darwin 25.5.0;Apple M4 Max-16) compiled.
+Generated for QSV version qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;prompt;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-16-16;38.40 GiB-1.58 GiB-18.76 GiB-48.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 26.5.2 Tahoe-Darwin 25.5.0;Apple M4 Max-16) compiled.
 
 ## Available Commands
 
@@ -78,6 +78,7 @@ Generated for QSV version qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0
 - [synthesize](synthesize.md) - Generate a statistically-faithful synthetic CSV from a source CSV
 - [table](table.md) - Align CSV data into columns
 - [template](template.md) - Render templates using CSV data
+- [timebucketp](timebucketp.md) - Bucket time-series data into time windows using the Pola.rs engine
 - [to](to.md) - Convert CSVs to Parquet/PostgreSQL/XLSX/SQLite/Data Package
 - [tojsonl](tojsonl.md) - Convert CSV to newline-delimited JSON
 - [transpose](transpose.md) - Transpose rows/columns of CSV data

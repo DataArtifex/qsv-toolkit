@@ -1,6 +1,6 @@
 # qsv validate
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Validates CSV data using two main modes:
@@ -365,6 +365,15 @@ Common options:
                                requires headers.
     -d, --delimiter <arg>      The field delimiter for reading CSV data.
                                Must be a single character.
+    --quote <arg>              The quote character for reading CSV data. When
+                               this, --escape or --no-quoting is set to other than
+                               its default, an index is not used. Whatever the
+                               quoting read, the valid and invalid split files are
+                               written quoted with ", escaped by doubling it. [default: "]
+    --escape <arg>             The escape character for reading CSV data, for data that
+                               escapes quotes as \" instead of "". When not set, quotes
+                               are escaped by doubling them.
+    --no-quoting               Read quote characters as ordinary data.
     -p, --progressbar          Show progress bars. Not valid for stdin.
     -q, --quiet                Do not display validation summary message.
 ```

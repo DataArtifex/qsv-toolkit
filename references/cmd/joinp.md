@@ -1,6 +1,6 @@
 # qsv joinp
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Joins two sets of CSV data on the specified columns using the Polars engine.
@@ -25,7 +25,8 @@ Usage:
 
 joinp arguments:
     Both <input1> aka <left> & <input2> aka <right> files need to have headers.
-    Stdin is not supported.
+    Stdin is not supported. JSONL/NDJSON (.jsonl/.ndjson) inputs are refused: convert them
+    with `qsv jsonl` first, or join them in sqlp with the read_ndjson() table function.
 
     The columns arguments specify the columns to join for each input. Columns are
     referenced by name. Specify multiple columns by separating them with a comma.
@@ -113,8 +114,12 @@ joinp options:
                             Only inner, left, right and full joins can maintain order;
                             cross, non-equi and asof joins ignore this option.
                             [default: none]
-    --nulls                When set, joins will work on empty fields.
-                           Otherwise, empty fields are completely ignored.
+    --nulls                When set, unquoted empty fields are read as null (so
+                           they are written as the --null-value string), and in
+                           the standard joins, empty join keys match each other.
+                           Otherwise, rows with an empty key never match there
+                           (outer joins keep them, unmatched). The key matching
+                           doesn't apply to cross, non-equi or asof joins.
     --streaming            Write the join result as it is computed, batch by batch, instead
                            of collecting the whole result in memory first. Use this when the
                            result is too big for memory: it uses less memory but is slower.
@@ -156,10 +161,10 @@ joinp options:
                            [default: 0]
     --no-optimizations     Disable non-default join optimizations. This will make joins slower.
                            Only use this when you get join errors.
-    --ignore-errors        Ignore errors when parsing CSVs. If set, rows with errors
-                           will be skipped. If not set, the query will fail.
-                           Only use this when debugging queries, as polars does batched
-                           parsing and will skip the entire batch where the error occurred.
+    --ignore-errors        Read CSV values that can't be parsed as their column's type
+                           as empty (null) instead of failing. Their rows are kept, and
+                           in the standard joins, a null join key, like an empty one,
+                           matches only with --nulls. If not set, the join will fail.
                            To get more detailed error messages, set the environment variable
                            POLARS_BACKTRACE_IN_ERR=1 before running the join.
     --decimal-comma        Use comma as the decimal separator when parsing & writing CSVs.

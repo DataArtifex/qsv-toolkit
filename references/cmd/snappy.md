@@ -1,6 +1,6 @@
 # qsv snappy
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Does streaming compression/decompression of the input using the Snappy framing format.

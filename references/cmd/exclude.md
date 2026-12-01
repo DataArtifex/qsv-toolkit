@@ -1,6 +1,6 @@
 # qsv exclude
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Removes a set of CSV data from another set based on the specified columns.

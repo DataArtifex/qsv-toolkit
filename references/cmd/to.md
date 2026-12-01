@@ -1,6 +1,6 @@
 # qsv to
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Convert CSV files to Parquet, PostgreSQL, SQLite, Excel XLSX, ODS and Data Package.

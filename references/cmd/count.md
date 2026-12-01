@@ -1,6 +1,6 @@
 # qsv count
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Returns a count of the number of records in the CSV data.

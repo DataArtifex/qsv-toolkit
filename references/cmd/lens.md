@@ -1,6 +1,6 @@
 # qsv lens
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Explore tabular data files interactively using the csvlens (https://github.com/YS-L/csvlens) engine.

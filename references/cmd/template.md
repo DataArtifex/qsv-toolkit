@@ -1,6 +1,6 @@
 # qsv template
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Renders a template using CSV data with the MiniJinja template engine.

@@ -1,6 +1,6 @@
 # qsv index
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Creates an index of the given CSV data, which can make other operations like

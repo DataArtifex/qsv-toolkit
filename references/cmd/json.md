@@ -1,6 +1,6 @@
 # qsv json
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Convert JSON to CSV.

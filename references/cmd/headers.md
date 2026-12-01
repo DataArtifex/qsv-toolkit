@@ -1,6 +1,6 @@
 # qsv headers
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Prints the fields of the first row in the CSV data.

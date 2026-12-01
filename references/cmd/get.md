@@ -1,6 +1,6 @@
 # qsv get
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Get tabular data from various sources into a managed, queryable disk cache.

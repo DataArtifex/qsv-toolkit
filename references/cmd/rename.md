@@ -1,6 +1,6 @@
 # qsv rename
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Rename the columns of a CSV efficiently. It has two modes of operation:

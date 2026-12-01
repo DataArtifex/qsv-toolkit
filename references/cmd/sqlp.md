@@ -1,6 +1,6 @@
 # qsv sqlp
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Run blazing-fast Polars SQL queries against several CSVs - replete with joins, aggregations,
@@ -141,8 +141,9 @@ Examples:
 
   # read_ndjson() takes Polars' scan_ndjson options the same way: schema, schema_overrides,
   # infer_schema_length, ignore_errors and include_file_paths.
-  # Infer the schema from the whole file, so a key that first appears late isn't dropped
-  # (by default, only the first 100 rows are used):
+  # Infer the schema from the whole file, so keys that first appear late can be queried.
+  # By default only the first 100 rows are used, and selecting a key that first appears
+  # later (e.g. with select *) fails with "extra field in NDJSON data":
   $ qsv sqlp SKIP_INPUT "select * from read_ndjson('events.jsonl', infer_schema_length => NULL)"
   # Type a column, and read a nested object as its JSON text. CSV output can't hold nested
   # data, so this avoids the "CSV format does not support nested data" error:
@@ -164,6 +165,11 @@ Examples:
   # generate_series(start, stop[, step]) and range(start, stop[, step]) generate a column of
   # integers. generate_series includes stop; range does not.
   $ qsv sqlp SKIP_INPUT "SELECT * FROM generate_series(1, 10, 2)"
+
+  # COPY writes a query's result to a file itself, in the format its extension or a FORMAT
+  # option names. Set QSV_SQL_DISABLE_FILE_WRITES to turn this off; the qsv MCP server does
+  # so in plugin mode (Cowork and the Claude Code plugin).
+  $ qsv sqlp data.csv "COPY (SELECT * FROM data WHERE col1 > 10) TO 'result.parquet'"
 
   # use stdin as input
   $ cat data.csv | qsv sqlp - 'select * from stdin'
@@ -191,6 +197,8 @@ sqlp arguments:
                            decompressed automatically.
                            Column headers are required. Use 'qsv rename _all_generic --no-headers'
                            to add generic column names (_col_N) to a CSV with no headers.
+                           A JSONL/NDJSON (.jsonl/.ndjson) input is refused: query it with
+                           the read_ndjson() table function and SKIP_INPUT instead.
                            If you are using Polars SQL's table functions like read_csv() & read_parquet()
                            to read input files directly in the SQL statement, you can use the sentinel value
                            'SKIP_INPUT' to skip input preprocessing.
@@ -222,6 +230,14 @@ sqlp options:
                               Note that if dates are not well-formatted in your CSV,
                               that you may want to try to set `--ignore-errors` to relax
                               the CSV parsing of dates.
+                              Polars reads slash, dash and dot dates as day-first, so
+                              01/05/2024 becomes 2024-05-01. Without this option (and
+                              without a .pschema.json that types the column as a date),
+                              the column stays a string, and CAST(col AS DATE) of a
+                              string reads only year-first dates (2024-05-01, 2024/5/1):
+                              it fails on 01/05/2024, and TRY_CAST returns NULL.
+                              For month-first (US) dates, leave this off and use
+                              STRPTIME(col, '%m/%d/%Y') in the query instead.
     --infer-len <arg>         The number of rows to scan when inferring the schema of the CSV.
                               Set to 0 to do a full table scan (warning: can be slow).
                               [default: 10000]
@@ -268,10 +284,9 @@ sqlp options:
     --truncate-ragged-lines   Truncate ragged lines when parsing CSVs. If set, rows with more
                               columns than the header will be truncated. If not set, the query
                               will fail. Use this only when you get an error about ragged lines.
-    --ignore-errors           Ignore errors when parsing CSVs. If set, rows with errors
-                              will be skipped. If not set, the query will fail.
-                              Only use this when debugging queries, as Polars does batched
-                              parsing and will skip the entire batch where the error occurred.
+    --ignore-errors           Read CSV values that can't be parsed as their column's type
+                              as empty (null) instead of failing. Their rows are kept, so
+                              COUNT(*) still counts them. If not set, the query will fail.
                               To get more detailed error messages, set the environment variable
                               POLARS_BACKTRACE_IN_ERR=1 before running the query.
     --rnull-values <arg>      The comma-delimited list of case-sensitive strings to consider as

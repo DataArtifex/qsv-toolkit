@@ -1,6 +1,6 @@
 # qsv profile
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Profile a CSV (local path or URL) and emit a `.metadata.json` file carrying

@@ -1,6 +1,6 @@
 # qsv fixedwidth
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Converts fixed-width text (fields at fixed byte-column positions, no

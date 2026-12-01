@@ -1,6 +1,6 @@
 # qsv cat
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Concatenate CSV files by row or by column.

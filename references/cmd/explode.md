@@ -1,6 +1,6 @@
 # qsv explode
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Explodes a row into multiple ones by splitting a column value based on the

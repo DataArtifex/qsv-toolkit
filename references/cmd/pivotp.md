@@ -1,6 +1,6 @@
 # qsv pivotp
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Pivots or groups CSV data using the Polars engine.
@@ -52,6 +52,8 @@ pivotp options:
                             will be computed.
                             In pivot mode, if None, all remaining columns not specified on --on and --index
                             will be used; at least one of --index and --values must be specified.
+                            If no columns remain, len (the default then) counts the rows of each
+                            cell; any other aggregation needs --values.
                             In group-by mode, if omitted, a single "count" column is produced.
     -a, --agg <func>        The aggregation function to use:
                               first - First value encountered
@@ -100,6 +102,8 @@ pivotp options:
                             order: rows follow their index values' first appearance and
                             pivoted columns their <on-cols> values' first appearance.
     --col-separator <arg>   The separator in generated column names in case of multiple --values columns.
+                            A generated name that equals an index column's takes a _2 (_3, ...)
+                            suffix, with a warning.
                             (pivot mode only; ignored in group-by mode) [default: _]
     --validate              Report the pivot column(s)' cardinality before pivoting. Informational
                             only - it does not refuse a pivot; --max-columns does that.
@@ -114,7 +118,8 @@ pivotp options:
                             Set to 0 to scan entire file. [default: 10000]
     --decimal-comma         Use comma as decimal separator when READING the input.
                             Note that you will need to specify an alternate --delimiter.
-    --ignore-errors         Skip rows that can't be parsed.
+    --ignore-errors         Read values that can't be parsed as empty (null) instead
+                            of failing. Their rows are kept.
     --grand-total           Append a grand total row summing all numeric non-index columns.
                             The first index column will contain "Grand <total-label>".
     --subtotal              Insert subtotal rows after each group in the first index column.

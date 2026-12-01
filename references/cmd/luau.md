@@ -1,10 +1,10 @@
 # qsv luau
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Create multiple new computed columns, filter rows or compute aggregations by
-executing a Luau 0.745 script for every row (SEQUENTIAL MODE) or for
+executing a Luau 0.748 script for every row (SEQUENTIAL MODE) or for
 specified rows (RANDOM ACCESS MODE) of a CSV file.
 
 Luau is not just another qsv command. It is qsv's Domain-Specific Language (DSL)
@@ -18,6 +18,11 @@ The executed Luau has 3 ways to reference row columns (as strings):
 
 Of course, if your input has no headers, then 3. will be the only available
 option.
+
+For speed, a column's value is only handed to Luau when a script reads it.
+Scripts that could notice this (e.g. ones iterating col with pairs(), or using
+_G, getfenv, setfenv or require) get every column up front instead. Set the
+QSV_LUAU_EAGER_BINDING environment variable to true to always do that.
 
 It has two subcommands:
   map     - Create new columns by mapping the result of a Luau script for each row.

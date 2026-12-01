@@ -1,6 +1,6 @@
 # qsv readstat
 
-<small>v29.0.0</small>
+<small>v30.0.0</small>
 
 ```text
 Convert SAS, Stata & SPSS files to CSV.
