@@ -20,6 +20,7 @@ classifiers = [
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
+    "dartfx-utils @ git+https://github.com/DataArtifex/dartfx-utils.git@main",
     "pandas>=3.0.2",
     "pydantic >= 2.10.0",
     "typer",

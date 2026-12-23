@@ -1,11 +1,11 @@
 import os
 import shutil
-import xml.etree.ElementTree as ET
 
 import pytest
 
 from dartfx.qsv import generate_ddi_codebook, generate_sql
 from dartfx.qsv.model import QsvStatsDataModel
+from dartfx.utils import xml as ET
 
 requires_qsv = pytest.mark.skipif(
     shutil.which("qsv") is None,

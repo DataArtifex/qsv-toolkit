@@ -3,12 +3,12 @@ from __future__ import annotations
 import os
 import re
 import shutil
-import xml.etree.ElementTree as ET
 
 import pytest
 from typer.testing import CliRunner
 
 from dartfx.qsv.cli import app
+from dartfx.utils import xml as ET
 
 runner = CliRunner()
 

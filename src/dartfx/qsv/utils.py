@@ -5,7 +5,6 @@ import io
 import json
 import os
 import uuid
-import xml.etree.ElementTree as ET
 from datetime import datetime
 from typing import Any
 
@@ -19,6 +18,7 @@ from dartfx.qsv.model import (
     QsvStatsFile,
     Repository,
 )
+from dartfx.utils import xml as ET
 
 
 def _parse_stats_json_or_jsonl(content: str) -> list[dict[str, Any]]:
