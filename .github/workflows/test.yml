@@ -72,7 +72,7 @@ jobs:
           esac
 
           curl -fsSL "https://github.com/dathere/qsv/releases/download/${QSV_VERSION}/${ASSET}" -o qsv.zip
-          unzip -o qsv.zip -d qsv-bin
+          uv run python -m zipfile -e qsv.zip qsv-bin
           chmod -R +x qsv-bin
           # Add to PATH
           echo "${{ github.workspace }}/qsv-bin" >> "$GITHUB_PATH"
